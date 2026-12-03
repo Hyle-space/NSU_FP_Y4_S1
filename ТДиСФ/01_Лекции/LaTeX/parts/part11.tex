@@ -1,0 +1,235 @@
+% !TeX root = part11.tex
+\documentclass[../final.tex]{subfiles}
+\begin{document}
+\ifSubfilesClassLoaded{\setcounter{chapter}{8}}{}
+
+% Источник: фото WIN_20261203_18_55_10_Pro.jpg (с заголовка лекции),
+% WIN_20261203_18_55_15_Pro.jpg и WIN_20261203_18_55_25_Pro.jpg.
+\chapter{Ферромагнетизм}
+\rsubtitle{Модели Изинга и Гейзенберга. Метод среднего поля (27.11.2026)}
+
+\section{Одномерная модель Изинга}
+
+\subsection{Матрица переноса}
+Рассмотрим цепочку из $N$ спинов $\sigma_i=\pm1$ с периодическим
+условием $\sigma_{N+1}=\sigma_1$. Полагаем \rassumption{$k_B=1$}.
+При $J>0$ обменное взаимодействие выгодно для параллельных спинов.
+Обозначим через $h$ энергию связи спина с внешним полем ($h=g\mu_B H$
+в обозначениях этой модели). Гамильтониан можно записать по парам:
+\begin{equation*}
+ \mathcal H=-J\sum_{i=1}^{N}\sigma_i\sigma_{i+1}-h\sum_{i=1}^{N}\sigma_i
+ =-\sum_{i=1}^{N}\left[J\sigma_i\sigma_{i+1}
+                   +\frac h2(\sigma_i+\sigma_{i+1})\right].
+\end{equation*}
+Каждый спин входит в две соседние пары, поэтому полевой член делится пополам.
+Сумма по конфигурациям превращается в произведение элементов
+\rconcept{матрицы переноса} $A$:
+\begin{align*}
+ A_{\sigma,\sigma'} &=
+ \exp\!\left[\frac{J\sigma\sigma'}{T}+\frac{h(\sigma+\sigma')}{2T}\right],
+ & A&=\begin{pmatrix}
+ e^{(J+h)/T} & e^{-J/T}\\
+ e^{-J/T} & e^{(J-h)/T}
+ \end{pmatrix},\\
+ Z&=\sum_{\sigma_1,\ldots,\sigma_N}
+ A_{\sigma_1,\sigma_2}\cdots A_{\sigma_N,\sigma_1}
+ =\operatorname{tr} A^N=\lambda_+^N+\lambda_-^N .
+\end{align*}
+Раскрываем определитель и собираем степени $\lambda$:
+\begin{align*}
+ \det(A-\lambda I)&=
+ (e^{(J+h)/T}-\lambda)(e^{(J-h)/T}-\lambda)-e^{-2J/T}=0,\\
+ \lambda^2-2e^{J/T}\cosh\!\frac hT\,\lambda
+ &+e^{2J/T}-e^{-2J/T}=0.
+\end{align*}
+Если обозначить $B=e^{J/T}\cosh(h/T)$, то
+$(\lambda-B)^2=B^2-e^{2J/T}+e^{-2J/T}$. Используя
+$\cosh^2 u-1=\sinh^2 u$, получаем
+\begin{equation*}
+ \lambda_\pm=e^{J/T}\!
+ \left[\cosh\!\frac hT\ \pm
+ \sqrt{\sinh^2\!\frac hT+e^{-4J/T}}\right].
+\end{equation*}
+
+\subsection{Энергия и теплоёмкость в нулевом поле}
+При $h=0$ имеем $\lambda_+=2\cosh(J/T)$ и $\lambda_-=2\sinh(J/T)$.
+Для любой фиксированной $T>0$ отношение $\lambda_-/\lambda_+<1$,
+поэтому в термодинамическом пределе $\ln Z\simeq N\ln\lambda_+$.
+При $\beta=1/T$ отсюда следуют
+\begin{equation*}
+ U=-\frac{\partial\ln Z}{\partial\beta}
+   =-NJ\tanh\!\frac JT,\qquad
+ C=\frac{dU}{dT}
+   =N\left(\frac JT\right)^2\frac{1}{\cosh^2(J/T)}.
+\end{equation*}
+
+\begin{center}
+\begin{tikzpicture}
+ \begin{axis}[
+  width=.62\linewidth,height=4.4cm,axis lines=left,
+  xlabel={$T/J$},ylabel={$C/N$},xmin=0,xmax=4,ymin=0,ymax=.52,
+  tick style={draw=rtext},axis line style={draw=rtext},
+ ]
+  \addplot[p3,thick,domain=.05:4,samples=120]
+    {(1/x)^2*(2/(exp(1/x)+exp(-1/x)))^2};
+ \end{axis}
+\end{tikzpicture}
+\captionof{figure}{Теплоёмкость одномерной цепочки Изинга при $H=0$}
+\end{center}
+
+У кривой есть гладкий максимум, но сам по себе этот график
+не доказывает отсутствия фазового перехода. В термодинамическом пределе
+свободная энергия на спин равна $f=-T\ln\lambda_+$.
+При всех $T>0$ и вещественных $h$ подкоренное выражение в $\lambda_+$
+строго положительно, $\lambda_+>0$ и $|\lambda_-|<\lambda_+$.
+Поэтому $f$ аналитична и
+\rresult{в одномерной модели Изинга с ближайшими соседями
+фазового перехода при $T>0$ нет.}
+
+\section{Модель Гейзенберга и метод среднего поля}
+
+\subsection{Эффективное магнитное поле}
+В модели Гейзенберга обмен связывает векторные спины:
+\begin{equation*}
+ \mathcal H=-2J\sum_{\langle i,j\rangle}\bm S_i\cdot\bm S_j
+             -g\mu_B\bm H\cdot\sum_{i}\bm S_i .
+\end{equation*}
+В сумме по ближайшим соседям каждая пара считается один раз.
+У выделенного спина $\bm S_0$ есть $z$ соседей: например, $z=2$ для
+цепочки, $z=4$ для квадратной и $z=6$ для простой кубической решётки.
+В \rconcept{методе среднего поля} заменяем
+$\sum_{j=1}^z\bm S_j$ на $z\langle\bm S\rangle$. Тогда гамильтониан
+выделенного спина принимает вид
+\begin{align*}
+ \mathcal H_0^{\mathrm{mf}}&=-g\mu_B\,\bm H'\cdot\bm S_0,\\
+ \bm H'&=\bm H+q\bm M,\qquad
+ \bm M=ng\mu_B\langle\bm S\rangle,\qquad
+ q=\frac{2Jz}{n(g\mu_B)^2},
+\end{align*}
+где $n$ --- концентрация магнитных атомов.
+Поле $\bm H'$ зависит от намагниченности, которую нужно найти:
+условие самосогласования состоит в том, что вычисленный в $\bm H'$
+средний спин должен воспроизводить $\bm M$.
+
+\subsection{Обменная энергия и подсчёт пар}
+Обозначим через $V$ объём образца, так что $N=nV$.
+Если просуммировать взаимодействие каждого спина с молекулярным полем
+$q\bm M$, то на единицу объёма получится
+\begin{equation*}
+ u_{\mathrm{mol}}=-ng\mu_B\langle\bm S\rangle\cdot q\bm M=-qM^2.
+\end{equation*}
+В этой сумме каждая пара соседей входит дважды: один раз от $i$ к $j$
+и один раз от $j$ к $i$. В гамильтониане образца таких пар $Nz/2$,
+поэтому при однородной намагниченности в приближении среднего поля
+\begin{equation*}
+ u_{\mathrm{ex}}=\frac{-2J}{V}\frac{Nz}{2}
+                   |\langle\bm S\rangle|^2
+                =-\frac12 qM^2 .
+\end{equation*}
+С учётом внешнего поля полная плотность энергии равна
+$u=u_{\mathrm{ex}}-\bm H\cdot\bm M$. Для внешнего поля делить на два
+не нужно: оно действует на каждый спин независимо от подсчёта пар.
+
+\subsection{Статистическая сумма одного спина}
+Выберем ось вдоль $\bm H'$ и положим $x=g\mu_B H'/T$.
+Проекции спина $m=-S,-S+1,\ldots,S$ имеют энергии $-g\mu_B H'm$.
+Суммируя геометрическую прогрессию, получаем
+\begin{equation*}
+ Z_1=\sum_{m=-S}^{S}e^{xm}
+    =\frac{\sinh[(2S+1)x/2]}{\sinh(x/2)}.
+\end{equation*}
+При $x=0$ эта дробь понимается по пределу: $Z_1=2S+1$.
+Среднее значение проекции и намагниченность равны
+\begin{align*}
+ \langle m\rangle &=\frac{1}{Z_1}\sum_{m=-S}^{S}m e^{xm}
+                    =\frac{\partial\ln Z_1}{\partial x},\\
+ M &=ng\mu_B
+ \left[\frac{2S+1}{2}\coth\!\frac{(2S+1)x}{2}
+               -\frac12\coth\!\frac{x}{2}\right],
+ \qquad x=\frac{g\mu_B(H+qM)}{T}.
+\end{align*}
+
+\section{Закон Кюри--Вейсса и намагниченность}
+
+\subsection{Закон Кюри--Вейсса}
+При малом эффективном поле, $|x|(2S+1)/2\ll1$, используем
+$\sinh u=u+u^3/6+O(u^5)$. Сокращаем числитель и знаменатель на $x/2$:
+\begin{align*}
+ Z_1
+ &=(2S+1)\frac{1+(2S+1)^2x^2/24+O(x^4)}
+                 {1+x^2/24+O(x^4)}\\
+ &=(2S+1)\left[1+\frac{(2S+1)^2-1}{24}x^2+O(x^4)\right]\\
+ &=(2S+1)\left[1+\frac{S(S+1)}{6}x^2+O(x^4)\right].
+\end{align*}
+Здесь использовали $(2S+1)^2-1=4S(S+1)$. Тогда
+$\ln Z_1=\ln(2S+1)+S(S+1)x^2/6+O(x^4)$, а в линейном приближении
+\begin{align*}
+ M&=nT\frac{\partial\ln Z_1}{\partial H'}
+   \simeq ng\mu_B\frac{S(S+1)}{3}x
+   =\frac{K}{T}(H+qM),\\
+ \left(1-\frac{qK}{T}\right)M&=\frac{K}{T}H,
+ \qquad K=\frac{n(g\mu_B)^2S(S+1)}{3}.
+\end{align*}
+Отсюда в парамагнитной фазе
+\begin{equation*}
+ M=\chi H,\qquad
+ \chi=\frac{K}{T-T_c},\qquad
+ T_c=qK=\frac{2Jz}{3}S(S+1).
+\end{equation*}
+Это \rconcept{закон Кюри--Вейсса} в приближении среднего поля.
+При $T\gg T_c$ он переходит в закон Кюри, $\chi\simeq K/T$.
+
+\subsection{Спин $S=1/2$ в нулевом поле}
+Для спина $1/2$ имеем $Z_1=2\cosh(x/2)$ и
+$M=M_{\max}\tanh(x/2)$, где $M_{\max}=ng\mu_B/2$.
+При $H=0$, подставляя $T_c=Jz/2$, получаем
+\begin{equation*}
+ y=\tanh\!\left(\frac{T_c}{T}y\right),
+ \qquad y=\frac{M}{M_{\max}}.
+\end{equation*}
+Графически это пересечение кривой $\tanh y_1$ с прямой
+$(T/T_c)y_1$, где $y_1=(T_c/T)y$.
+
+\begin{center}
+\begin{tikzpicture}
+ \begin{axis}[
+  width=.64\linewidth,height=4.1cm,axis lines=left,
+  xlabel={$y_1$},xmin=0,xmax=2.15,ymin=0,ymax=1.28,
+  xtick=\empty,ytick=\empty,axis line style={draw=rtext},
+ ]
+  \addplot[p3,thick,domain=0:2.1,samples=90]
+    {(exp(2*x)-1)/(exp(2*x)+1)};
+  \addplot[rtext,dashed,domain=0:.89]{1.22*x};
+  \addplot[rtext,densely dotted,domain=0:1.75]{.6*x};
+  \addplot[p3,only marks,mark=*,mark size=1.7pt] coordinates {(1.512,0.907)};
+  \node[anchor=west] at (axis cs:.87,1.08) {$T>T_c$};
+  \node[anchor=west] at (axis cs:1.74,1.08) {$T<T_c$};
+  \node[anchor=west] at (axis cs:1.69,.75) {$\tanh y_1$};
+ \end{axis}
+\end{tikzpicture}
+\captionof{figure}{Положительная ветвь уравнения самосогласования}
+\end{center}
+
+При $T>T_c$ решение только нулевое. При $T<T_c$ нулевое решение
+\rnote{сохраняется, но становится неустойчивым}. Чтобы увидеть это,
+обратим уравнение для намагниченности с внешним полем:
+\begin{equation*}
+ H=\frac{2}{g\mu_B}\bigl[T\operatorname{artanh}y-T_c y\bigr].
+\end{equation*}
+Правая часть пропорциональна производной свободной энергии по $y$
+в нулевом поле. При $T<T_c$ её наклон в нуле отрицателен,
+поэтому $y=0$ --- максимум. При $0<y<1$ функция
+$T\operatorname{artanh}y-T_cy$ сначала убывает, затем растёт до
+$+\infty$, поскольку её производная $T/(1-y^2)-T_c$ строго возрастает.
+Поэтому положительный ненулевой корень соответствует минимуму;
+по симметрии отрицательный корень тоже минимум. Это
+\rresult{спонтанная намагниченность при $H=0$} в среднем поле,
+а не результат точной одномерной модели Изинга.
+
+\remark
+Вблизи $T_c$ здесь используется метод среднего поля. Низкотемпературное
+уменьшение намагниченности за счёт магнонов (закон Блоха) выведено в
+семинаре~№\,9 «Спиновые волны», подразделе
+«Число магнонов и намагниченность».
+
+\end{document}
