@@ -1,0 +1,349 @@
+% !TeX root = part10.tex
+\documentclass[../final.tex]{subfiles}
+\begin{document}
+% Дата записи в OneNote: 03.12.2026.
+\practice{10}{03.12.2026}{Броуновское движение}
+
+\task[1]{Корреляция скорости броуновской частицы}
+
+Найдём \(\langle v(t_1)v(t_2)\rangle\) для одной проекции скорости
+частицы массы \(m\). Полагаем \mbox{\(k_B=1\)}. На частицу действуют
+сила трения \(-\alpha v\) и случайная сила \(f(t)\) от ударов молекул.
+Поэтому уравнение движения имеет вид
+\[
+ m\dot v(t)=-\alpha v(t)+f(t),\qquad \alpha>0.
+\]
+\begin{center}
+\begin{tikzpicture}[>=Latex,every node/.style={text=rtext}]
+ \draw[rtext,thick] (0,0) circle (0.32);
+ \node at (0,0) {\(m\)};
+ \draw[->,rtext] (-1,0.38) -- (-0.34,0.15);
+ \draw[->,rtext] (0.7,0.68) -- (0.23,0.30);
+ \draw[->,rtext] (0.82,-0.48) -- (0.30,-0.21);
+ \draw[->,rtext] (-0.38,-0.68) -- (-0.17,-0.33);
+ \node[anchor=west] at (1.02,0) {удары молекул};
+\end{tikzpicture}
+\end{center}
+В равновесии нет выделенного направления, так что
+\(\langle f(t)\rangle=0\). В приближении белого шума удары,
+разнесённые во времени, не коррелируют:
+\[
+ \langle f(t_1)f(t_2)\rangle=0\quad(t_1\ne t_2).
+\]
+Ненулевой вклад сосредоточен при \(t_1=t_2\). В идеализации
+мгновенных ударов это не обычная функция с конечным значением в нуле,
+а дельта-функция:
+\[
+ \langle f(t_1)f(t_2)\rangle=D\,\delta(t_1-t_2).
+\]
+Интенсивность \(D\) пока неизвестна; найдём её из равновесного
+распределения скорости.
+
+\subsection*{Преобразование Фурье}
+Берём следующие соглашения для \(v\) и, аналогично, для \(f\):
+\[
+ v(t)=\int_{-\infty}^{\infty}v_\omega e^{-i\omega t}\,d\omega,
+ \qquad
+ f_\omega=\frac{1}{2\pi}\int_{-\infty}^{\infty}f(t)e^{i\omega t}\,dt.
+\]
+В левую часть уравнения движения подставляем
+\(\dot v(t)=\int_{-\infty}^{\infty}(-i\omega)v_\omega e^{-i\omega t}\,d\omega\)
+и приравниваем коэффициенты при \(e^{-i\omega t}\):
+\[
+ -im\omega v_\omega=-\alpha v_\omega+f_\omega,
+ \qquad
+ v_\omega=\frac{f_\omega}{\alpha-im\omega}.
+\]
+Сначала вычислим коррелятор силы. Интегралы по времени и частоте
+здесь и далее берутся по всей вещественной оси:
+\begin{align*}
+ \langle f_{\omega_1}f_{\omega_2}\rangle
+ &=\frac{1}{(2\pi)^2}\iint
+    e^{i(\omega_1t_1+\omega_2t_2)}
+    \langle f(t_1)f(t_2)\rangle\,dt_1dt_2\\
+ &=\frac{D}{(2\pi)^2}\iint
+    e^{i(\omega_1t_1+\omega_2t_2)}
+    \delta(t_1-t_2)\,dt_1dt_2\\
+ &=\frac{D}{(2\pi)^2}\int e^{i(\omega_1+\omega_2)t_1}\,dt_1\\
+ &=\frac{D}{2\pi}\delta(\omega_1+\omega_2).
+\end{align*}
+В предпоследней строке дельта-функция фиксирует \(t_2=t_1\),
+а на последней использовано представление
+\(\delta(x)=(2\pi)^{-1}\int e^{i\omega x}\,d\omega\).
+Здесь усредняется произведение \(f_{\omega_1}f_{\omega_2}\) без
+комплексного сопряжения, поэтому в дельта-функции стоит сумма частот.
+
+\subsection*{Коррелятор скорости и вычисление вычета}
+Теперь подставляем разложение обеих скоростей:
+\begin{align*}
+ \langle v(t_1)v(t_2)\rangle
+ &=\iint e^{-i(\omega_1t_1+\omega_2t_2)}
+     \langle v_{\omega_1}v_{\omega_2}\rangle\,d\omega_1d\omega_2\\
+ &=\frac{D}{2\pi}\iint
+   \frac{e^{-i(\omega_1t_1+\omega_2t_2)}
+         \delta(\omega_1+\omega_2)}
+        {(\alpha-im\omega_1)(\alpha-im\omega_2)}
+    \,d\omega_1d\omega_2\\
+ &=\frac{D}{2\pi}\int
+    \frac{e^{-i\omega(t_1-t_2)}}{\alpha^2+m^2\omega^2}\,d\omega.
+\end{align*}
+В последней строке \(\omega_2=-\omega_1\), поэтому
+\((\alpha-im\omega)(\alpha+im\omega)=\alpha^2+m^2\omega^2\).
+
+Пусть \(s=t_1-t_2>0\), \(\gamma=\alpha/m\).
+У подынтегральной функции полюсы \(\omega=\pm i\gamma\).
+При \(\operatorname{Im}\omega<0\) модуль экспоненты
+\(\lvert e^{-i\omega s}\rvert=e^{s\operatorname{Im}\omega}\le1\).
+На нижней дуге радиуса \(R\) знаменатель растёт как \(R^2\),
+а длина дуги --- как \(R\), так что её вклад исчезает при \(R\to\infty\).
+\[
+ \operatorname*{Res}_{\omega=-i\gamma}
+ \frac{e^{-i\omega s}}{m^2(\omega-i\gamma)(\omega+i\gamma)}
+ =\left.\frac{e^{-i\omega s}}{m^2(\omega-i\gamma)}
+  \right|_{\omega=-i\gamma}
+ =\frac{e^{-\gamma s}}{-2im^2\gamma}.
+\]
+\begin{center}
+\begin{tikzpicture}[>=Latex,every node/.style={text=rtext}]
+ \draw[->,rtext] (-2.2,0) -- (2.65,0) node[right] {\(\operatorname{Re}\omega\)};
+ \draw[->,rtext] (0,-2.05) -- (0,1.35) node[above] {\(\operatorname{Im}\omega\)};
+ \draw[p3,thick,-{Latex}] (-1.75,0) -- (1.0,0);
+ \draw[p3,thick] (1.0,0) -- (1.75,0);
+ \draw[p3,thick,postaction={decorate},
+       decoration={markings,mark=at position 0.58 with {\arrow{Latex}}}]
+   (1.75,0) arc[start angle=0,end angle=-180,radius=1.75];
+ \fill[rtext] (0,0.78) circle (1.5pt) node[left] {\(i\gamma\)};
+ \fill[rtext] (0,-0.78) circle (1.5pt) node[left] {\(-i\gamma\)};
+ \node[above left] at (-1.75,0) {\(-R\)};
+ \node[above right] at (1.75,0) {\(R\)};
+\end{tikzpicture}
+
+\small Контур при \(t_1>t_2\): вдоль вещественной оси слева направо,
+по нижней полуокружности обратно.
+\end{center}
+Контур обходится по часовой стрелке, поэтому в теореме о вычетах
+множитель \(-2\pi i\):
+\[
+ \langle v(t_1)v(t_2)\rangle
+ =\frac{D}{2\pi}(-2\pi i)
+   \frac{e^{-\gamma s}}{-2im^2\gamma}
+ =\frac{D}{2m^2\gamma}e^{-\gamma s}
+ =\frac{D}{2\alpha m}e^{-\gamma s}.
+\]
+Если \(s<0\), замыкаем контур сверху и берём вычет при \(i\gamma\).
+Тот же результат получается перестановкой \(t_1\) и \(t_2\):
+произведение скоростей симметрично. Поэтому для любого \(s\)
+в показателе стоит \(-\gamma|s|\).
+
+\subsection*{Определение интенсивности случайной силы}
+Полагаем \(t_1=t_2=t\) и приравниваем среднюю кинетическую энергию
+одной проекции равнораспределённой энергии \(T/2\):
+\[
+ \langle v(t)^2\rangle=\frac{D}{2\alpha m},
+ \qquad
+ \frac{m}{2}\frac{D}{2\alpha m}=\frac{T}{2}
+ \qquad\Longrightarrow\qquad D=2\alpha T.
+\]
+Итак,
+\[
+ \langle v(t_1)v(t_2)\rangle=\frac{T}{m}e^{-\gamma|t_1-t_2|}.
+\]
+
+\task[2]{Тепловой шум напряжения на проводнике}
+
+Рассмотрим однородный медный провод длины \(L\) и сечения \(S\).
+Обозначим через \(U(t)\) флуктуацию напряжения между его концами,
+через \(n\) --- концентрацию электронов, а через \(\tau\) --- время
+релаксации их скорости при столкновениях с решёткой.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,every node/.style={text=rtext}]
+ \draw[rtext,thick] (0,0) rectangle (4.4,0.6);
+ \fill[rtext] (0,0.30) circle (1.5pt);
+ \fill[rtext] (4.4,0.30) circle (1.5pt);
+ \node[above] at (0,0.62) {\(\varphi_{\text{л}}(t)\)};
+ \node[above] at (4.4,0.62) {\(\varphi_{\text{пр}}(t)\)};
+ \draw[<->,rtext] (0,-0.27) -- (4.4,-0.27) node[midway,below] {\(L\)};
+ \draw[->,rtext] (5.0,0.58) node[right] {\(S\)} -- (4.43,0.38);
+\end{tikzpicture}
+
+\small Напряжение \(U(t)=\varphi_{\text{л}}(t)-\varphi_{\text{пр}}(t)\)
+измеряется между концами одного и того же провода в моменты \(t_1\) и \(t_2\).
+\end{center}
+
+\subsection*{Сопротивление через время свободного пробега}
+Между столкновениями поле даёт электрону ускорение по модулю
+\(eE/m\), где \(e\) --- модуль его заряда. За характерное время
+\(\tau\) между столкновениями с решёткой набирается скорость порядка
+\(eE\tau/m\). В модели Друде этот баланс записывается как
+\[
+ \dot v_{\mathrm d}=\frac{eE}{m}-\frac{v_{\mathrm d}}{\tau},
+ \qquad \dot v_{\mathrm d}=0
+ \quad\Longrightarrow\quad
+ v_{\mathrm d}=\frac{eE\tau}{m}.
+\]
+В этих формулах \(v_{\mathrm d}\) --- модуль дрейфовой скорости.
+Из \(j=ne v_{\mathrm d}\) и \(E=U/L\) получаем плотность тока.
+С другой стороны, \(I=jS\) и \(I=U/R\), так что
+\[
+ j=\frac{ne^2 E\tau}{m}
+  =\frac{ne^2\tau}{mL}U
+  =\frac{I}{S}
+  =\frac{U}{RS}
+ \qquad\Longrightarrow\qquad R=\frac{mL}{ne^2\tau S}.
+\]
+
+\subsection*{От флуктуаций скорости к шуму напряжения}
+Пусть \(v_a(t)\) --- проекция флуктуации скорости \(a\)-го электрона
+вдоль провода. В объёме \(SL\) находится \(N=nSL\) электронов.
+Флуктуация плотности тока выражается через среднюю скорость:
+\[
+ j(t)=-ne\,\overline v(t),\qquad
+ \overline v(t)=\frac{1}{N}\sum_{a=1}^N v_a(t).
+\]
+Минус связан с зарядом электрона и исчезает в произведении двух
+токов. Флуктуации скоростей разных электронов в этой модели
+некоррелированы. При \(a=b\) используем ответ задачи 1 с
+\(\gamma=1/\tau\):
+\[
+ \langle v_a(t_1)v_b(t_2)\rangle
+ =\delta_{ab}\frac{T}{m}e^{-|t_1-t_2|/\tau}.
+\]
+Следовательно, из \(N^2\) слагаемых выживают только \(N\) диагональных:
+\begin{align*}
+ \langle j(t_1)j(t_2)\rangle
+ &=\frac{n^2e^2}{N^2}\sum_{a,b=1}^N
+   \langle v_a(t_1)v_b(t_2)\rangle\\
+ &=\frac{n^2e^2}{N^2}\sum_{a=1}^N
+   \frac{T}{m}e^{-|t_1-t_2|/\tau}
+ =\frac{n^2e^2T}{Nm}e^{-|t_1-t_2|/\tau}.
+\end{align*}
+Как в конспекте, переводим шум тока в эквивалентный шум напряжения
+через омическое сопротивление: \(U(t)=RI(t)=RSj(t)\).
+Подставляем результат и выделяем один множитель \(R\):
+\begin{align*}
+ \langle U(t_1)U(t_2)\rangle
+ &=R^2S^2\langle j(t_1)j(t_2)\rangle\\
+ &=R\underbrace{\frac{mL}{ne^2\tau S}}_{R}S^2
+   \frac{n^2e^2T}{\underbrace{nSL}_{N}\,m}
+   e^{-|t_1-t_2|/\tau}\\
+ &=\frac{RT}{\tau}e^{-|t_1-t_2|/\tau}.
+\end{align*}
+
+\subsection*{Предел белого шума}
+Пусть \(s=t_1-t_2\). Представляем последнюю формулу в виде
+\[
+ \langle U(t_1)U(t_2)\rangle=2RT\,K_\tau(s),
+ \qquad K_\tau(s)=\frac{1}{2\tau}e^{-|s|/\tau}.
+\]
+Ширина ядра порядка \(\tau\), но его интеграл не зависит от \(\tau\):
+\[
+ \int_{-\infty}^{\infty}K_\tau(s)\,ds
+ =\frac{1}{\tau}\int_0^\infty e^{-s/\tau}\,ds=1.
+\]
+Для функции \(g(s)\), плавно меняющейся на масштабе \(\tau\),
+подстановка \(s=\tau x\) даёт
+\[
+ \int_{-\infty}^{\infty}K_\tau(s)g(s)\,ds
+ =\frac12\int_{-\infty}^{\infty}e^{-|x|}g(\tau x)\,dx
+ \simeq g(0).
+\]
+Именно в этом смысле \(K_\tau(s)\) заменяется на \(\delta(s)\).
+Коэффициент \(2RT\) --- площадь под исходным коррелятором, а не
+его значение в нуле. На временах, больших \(\tau\), получаем
+\[
+ \langle U(t_1)U(t_2)\rangle\simeq 2RT\,\delta(t_1-t_2).
+\]
+В обычных единицах в этих формулах нужно заменить \(T\) на \(k_BT\).
+
+\task[3]{Как разлетается облако броуновских частиц}
+
+Найдём средний квадрат смещения
+\(\Delta\boldsymbol r(t)=\int_0^t\boldsymbol v(t')\,dt'\)
+частицы за время \(t\). В начальный момент скорости уже распределены
+по равновесному закону, как в задаче 1.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,every node/.style={text=rtext}]
+ \draw[rtext,dashed] (0,0) circle (1.02);
+ \foreach \x/\y in {-0.61/0.21,-0.37/-0.40,-0.26/0.62,0.04/0.37,
+                    0.26/-0.29,0.57/0.51,0.62/-0.47,0.15/-0.74}
+   \fill[rtext] (\x,\y) circle (1.2pt);
+ \fill[rtext] (0,0) circle (1.5pt);
+ \draw[->,thick,p3] (0,0) -- (0.84,0.25)
+     node[anchor=west,xshift=5pt] {\(\Delta\boldsymbol r(t)\)};
+\end{tikzpicture}
+
+\small Облако частиц и смещение одной из них.
+\end{center}
+
+\subsection*{Интегрирование коррелятора скорости}
+Подставляем интеграл скорости дважды, раскрывая квадрат через
+скалярное произведение:
+\begin{align*}
+ \langle|\Delta\boldsymbol r(t)|^2\rangle
+ &=\left\langle
+   \left(\int_0^t\boldsymbol v(t_1)\,dt_1\right)\!\cdot\!
+   \left(\int_0^t\boldsymbol v(t_2)\,dt_2\right)
+   \right\rangle\\
+ &=\int_0^t\!\!\int_0^t
+     \langle \boldsymbol v(t_1)\cdot\boldsymbol v(t_2)\rangle
+     \,dt_1dt_2\\
+ &=3\int_0^t\!\!\int_0^t
+     \langle v_x(t_1)v_x(t_2)\rangle\,dt_1dt_2.
+\end{align*}
+Множитель \(3\) появляется потому, что облако изотропно:
+вклады \(x\), \(y\) и \(z\) одинаковы. Подставляем результат задачи 1
+и, как на семинаре, разбиваем внутренний интеграл при \(t_1=t_2\),
+чтобы раскрыть модуль \(|t_1-t_2|\):
+\begin{align*}
+ \langle|\Delta\boldsymbol r(t)|^2\rangle
+ &=\frac{3T}{m}\int_0^t
+   \left[\int_0^{t_2}e^{-\gamma(t_2-t_1)}\,dt_1
+        +\int_{t_2}^t e^{-\gamma(t_1-t_2)}\,dt_1\right]dt_2\\
+ &=\frac{3T}{m\gamma}\int_0^t
+   \left[(1-e^{-\gamma t_2})+(1-e^{-\gamma(t-t_2)})\right]dt_2.
+\end{align*}
+
+\pagebreak
+\subsection*{Точная зависимость от времени}
+Два экспоненциальных интеграла одинаковы благодаря замене
+\(u=t-t_2\) во втором. Поэтому
+\begin{align*}
+ \langle|\Delta\boldsymbol r(t)|^2\rangle
+ &=\frac{3T}{m\gamma}
+   \left[2t-2\int_0^t e^{-\gamma u}\,du\right]\\
+ &=\frac{3T}{m\gamma}
+   \left[2t+\frac{2}{\gamma}(e^{-\gamma t}-1)\right]\\
+ &=\frac{6T}{m\gamma}
+   \left[t-\frac{1-e^{-\gamma t}}{\gamma}\right].
+\end{align*}
+
+\subsection*{Малые и большие времена}
+При \(t\ll\gamma^{-1}\) частица ещё не успевает потерять память о своей
+начальной скорости. Разлагаем экспоненту до второго порядка:
+\[
+ e^{-\gamma t}=1-\gamma t+\frac{(\gamma t)^2}{2}
+              +O\bigl((\gamma t)^3\bigr),
+ \qquad
+ t-\frac{1-e^{-\gamma t}}{\gamma}
+   =\frac{\gamma t^2}{2}+O(\gamma^2t^3).
+\]
+Линейные члены точно сокращаются, и остаётся баллистический закон:
+\[
+ \langle|\Delta\boldsymbol r(t)|^2\rangle\simeq\frac{3T}{m}t^2.
+\]
+Действительно, на таком коротком интервале
+\(\Delta\boldsymbol r\simeq\boldsymbol v(0)t\), а
+\(\langle|\boldsymbol v(0)|^2\rangle=3T/m\).
+
+При \(t\gg\gamma^{-1}\) экспонента стремится к нулю, а постоянная
+поправка \(-\gamma^{-1}\) мала по сравнению с \(t\). Поэтому движение
+становится диффузионным:
+\[
+ \langle|\Delta\boldsymbol r(t)|^2\rangle\simeq
+ \frac{6T}{m\gamma}t=6D_{\mathrm{diff}}t,
+ \qquad D_{\mathrm{diff}}=\frac{T}{\alpha}.
+\]
+
+\end{document}
