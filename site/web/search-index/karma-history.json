@@ -290,11 +290,24 @@
       "commit": "8f6a1e00db5678077203b00588711ec1b68bdbb5"
     },
     {
-      "at": "2026-12-03T12:20:29.201008+00:00",
+      "at": "2026-12-03T12:20:29+00:00",
       "counts": {
         "ovf-lectures": 8,
         "tdisf-lectures": 11,
         "tdisf-seminars": 9,
+        "fksv-seminars": 8,
+        "fech-seminars": 9,
+        "fech-lectures": 6,
+        "fiham-seminars": 6
+      },
+      "commit": "cbd6a25a2571db060e4be7b3f5c0e84e4b6c43a3"
+    },
+    {
+      "at": "2026-12-05T04:37:05.584015+00:00",
+      "counts": {
+        "ovf-lectures": 8,
+        "tdisf-lectures": 11,
+        "tdisf-seminars": 10,
         "fksv-seminars": 8,
         "fech-seminars": 9,
         "fech-lectures": 6,
@@ -306,11 +319,11 @@
   "currentCounts": {
     "ovf-lectures": 8,
     "tdisf-lectures": 11,
-    "tdisf-seminars": 9,
+    "tdisf-seminars": 10,
     "fksv-seminars": 8,
     "fech-seminars": 9,
     "fech-lectures": 6,
     "fiham-seminars": 6
   },
-  "indexGeneratedAt": "2026-12-03T12:18:43.707657+00:00"
+  "indexGeneratedAt": "2026-12-05T04:35:18.628999+00:00"
 }
