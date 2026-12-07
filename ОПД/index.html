@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d12">
+  <title>Электричество и магнетизм · Научпоп-урок</title>
+  <link rel="stylesheet" href="css/style.css?rev=day2">
+</head>
+<body>
+<main id="stage">
+  <header class="topbar">
+    <div class="top-actions"><button id="map-open">План урока <kbd>M</kbd></button><button id="notes-open">Ведущему <kbd>N</kbd></button></div>
+  </header>
+  <section id="copy" aria-live="polite"></section>
+  <section id="visual" aria-label="Интерактивная трёхмерная модель">
+    <div id="viewport"></div>
+    <div id="webgl-error" hidden>3D недоступно в этом браузере. Открой презентацию в актуальном Edge или Chrome с включённым аппаратным ускорением. Текст, задания и викторина доступны.</div>
+    <div id="model-labels" aria-hidden="true"></div>
+  </section>
+  <div id="interaction"></div>
+  <nav id="hud" aria-label="Управление презентацией">
+    <button id="prev" aria-label="Предыдущий слайд" title="Предыдущий слайд (←)">←</button>
+    <span id="count"></span>
+    <button id="next" class="primary" aria-label="Следующий слайд" title="Следующий слайд (→)">→</button>
+    <i></i>
+    <button id="play" aria-label="Пауза анимации" title="Пауза (пробел)">Ⅱ</button>
+    <button id="reset" aria-label="Заново" title="Заново (R)">↺</button>
+    <button id="fullscreen" aria-label="Полный экран" title="Полный экран (F)">⛶</button>
+  </nav>
+  <div class="progress"><div id="progress-fill"></div></div>
+</main>
+<dialog id="map-dialog" aria-labelledby="map-title"><div class="dialog-head"><div><h2 id="map-title">План урока</h2></div><button data-close aria-label="Закрыть план">×</button></div><div id="map-content"></div></dialog>
+<dialog id="notes-dialog" aria-labelledby="notes-title"><div class="dialog-head"><div><span class="eyebrow">Заметки к текущему слайду</span><h2 id="notes-title">Ведущему</h2></div><button data-close aria-label="Закрыть заметки">×</button></div><div id="notes-content"></div></dialog>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/RGBELoader.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="assets/data.js"></script>
+<script src="js/lesson-grade4.js?rev=day2"></script>
+<script src="js/models.js?rev=rig3"></script>
+<script src="js/app-grade4.js?rev=day2"></script>
+</body>
+</html>

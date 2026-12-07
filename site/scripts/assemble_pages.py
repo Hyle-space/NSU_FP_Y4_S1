@@ -3,6 +3,7 @@
 The published layout is the one the site has always had:
     site/root/*   -> /            (redirect to docs/, particles/ short link)
     site/web/*    -> /docs/       (the site itself)
+    ОПД/*         -> /opd/        (school presentation, without its Word source)
     <subject>/*   -> /<subject>/  (course materials the viewers open)
 
 Only tracked files are published. Like Jekyll before, names starting with
@@ -28,6 +29,11 @@ def published_path(path):
         return 'docs/' + path.removeprefix('site/web/')
     if path.startswith('site/root/'):
         return path.removeprefix('site/root/')
+    if path.startswith('ОПД/'):
+        presentation_file = path.removeprefix('ОПД/')
+        if presentation_file.startswith('source/'):
+            return None
+        return 'opd/' + presentation_file
     if path.startswith('site/') or path in SERVICE or path in HIDDEN or path.startswith(HIDDEN_FOLDERS):
         return None
     return path
