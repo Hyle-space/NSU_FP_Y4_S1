@@ -303,7 +303,7 @@
       "commit": "cbd6a25a2571db060e4be7b3f5c0e84e4b6c43a3"
     },
     {
-      "at": "2026-12-05T04:37:05.584015+00:00",
+      "at": "2026-12-05T04:37:05+00:00",
       "counts": {
         "ovf-lectures": 8,
         "tdisf-lectures": 11,
@@ -313,7 +313,7 @@
         "fech-lectures": 6,
         "fiham-seminars": 6
       },
-      "source": "index-build"
+      "commit": "c59d33a03f473deb544cb6fa1a5752707389dfec"
     }
   ],
   "currentCounts": {
@@ -325,5 +325,5 @@
     "fech-lectures": 6,
     "fiham-seminars": 6
   },
-  "indexGeneratedAt": "2026-12-05T04:35:18.628999+00:00"
+  "indexGeneratedAt": "2026-12-07T15:14:44.068861+00:00"
 }
